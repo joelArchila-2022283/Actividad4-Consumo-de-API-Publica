@@ -2,10 +2,13 @@ import { PersistenciaServicio } from '../services/persistenciaService';
 import { LectorUtil } from '../utils/readline';
 import { Producto } from '../models/producto';
 import { Cliente } from '../models/cliente';
+import { ServidorApi } from '../api/server';
+import { ApiCliente } from '../client/api.cliente';
 
 export class MenuPrincipal {
     private productos: Producto[] = [];
     private clientes: Cliente[] = [];
+    private servidorLocal: ServidorApi | null = null;
 
     async iniciar(): Promise<void> {
         console.log("Cargando base de datos JSON...");
@@ -20,13 +23,15 @@ export class MenuPrincipal {
 
         while (!salir) {
             console.log("\n========================================");
-            console.log("         SISTEMA DE GESTIÓN               ");
+            console.log("         SISTEMA DE GESTIÓN PRO           ");
             console.log("========================================");
             console.log("1. Mostrar Productos");
             console.log("2. Agregar Producto");
             console.log("3. Mostrar Clientes");
             console.log("4. Agregar Cliente");
-            console.log("5. Salir");
+            console.log("5. [API] Encender/Apagar Servidor HTTP Local");
+            console.log("6. [Cliente] Importar de API Externa (Actividad 4)");
+            console.log("7. Salir");
             console.log("========================================");
 
             const opcion = await LectorUtil.obtenerEntrada("Seleccione una opción: ");
@@ -45,6 +50,15 @@ export class MenuPrincipal {
                     await this.agregarCliente();
                     break;
                 case '5':
+                    this.gestionarServidorLocal();
+                    break;
+                case '6':
+                    await this.ejecutarImportacionCliente();
+                    break;
+                case '7':
+                    if (this.servidorLocal) {
+                        this.servidorLocal.detener();
+                    }
                     console.log("\n[!] Guardando cambios y cerrando el programa");
                     salir = true;
                     break;
@@ -74,7 +88,6 @@ export class MenuPrincipal {
         const precio = parseFloat(precioTxt);
         const stock = parseInt(stockTxt);
 
-        // Validaciones requeridas por la guía
         if (!nombre || isNaN(precio) || isNaN(stock) || precio <= 0 || stock < 0) {
             console.error("[Error]: Datos inválidos. El nombre no puede estar vacío, y los números deben ser mayores a cero.");
             return;
@@ -88,7 +101,6 @@ export class MenuPrincipal {
         };
 
         this.productos.push(nuevoProducto);
-        // Persistir inmediatamente en el archivo JSON
         await PersistenciaServicio.guardarDatos<Producto>('productos.json', this.productos);
     }
 
@@ -108,7 +120,6 @@ export class MenuPrincipal {
         const nombreCompleto = await LectorUtil.obtenerEntrada("Nombre completo: ");
         const correo = await LectorUtil.obtenerEntrada("Correo electrónico: ");
 
-        // Validaciones
         if (!nombreCompleto || !correo || !correo.includes('@')) {
             console.error("[Error]: Datos del cliente inválidos. Verifique el nombre y el correo.");
             return;
@@ -122,7 +133,45 @@ export class MenuPrincipal {
         };
 
         this.clientes.push(nuevoCliente);
-        // Persistir inmediatamente en el archivo JSON
         await PersistenciaServicio.guardarDatos<Cliente>('clientes.json', this.clientes);
+    }
+
+    private gestionarServidorLocal(): void {
+        if (!this.servidorLocal) {
+            this.servidorLocal = new ServidorApi();
+            this.servidorLocal.iniciar();
+        } else {
+            this.servidorLocal.detener();
+            this.servidorLocal = null;
+        }
+    }
+
+    private async ejecutarImportacionCliente(): Promise<void> {
+        console.log("\n--- INICIANDO CLIENTE IMPORTADOR ---");
+        const resultadoImportacion = await ApiCliente.importarClientesExternos();
+
+        if (resultadoImportacion.length > 0) {
+            console.log(`[Resultado]: Se han descargado ${resultadoImportacion.length} registros externos de Clientes.`);
+            const unificar = await LectorUtil.obtenerEntrada("¿Deseas volcar esta importación a tu base principal de clientes.json? (si/no): ");
+            
+            if (unificar.toLowerCase() === 'si') {
+                let ultimoId = this.clientes.length > 0 ? Math.max(...this.clientes.map(c => c.id)) : 0;
+                
+                resultadoImportacion.forEach(cExterno => {
+                    ultimoId++;
+                    this.clientes.push({
+                        id: ultimoId,
+                        nombreCompleto: cExterno.nombreCompleto,
+                        correo: cExterno.correo,
+                        activo: true
+                    });
+                });
+
+                await PersistenciaServicio.guardarDatos<Cliente>('clientes.json', this.clientes);
+                console.log("[Fusión]: Base de datos de clientes unificada y escrita de forma exitosa.");
+            }
+        } else {
+            console.log("[Info]: No se consolidaron registros importados.");
+        }
     }
 }
