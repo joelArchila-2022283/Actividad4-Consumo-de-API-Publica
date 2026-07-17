@@ -1,7 +1,7 @@
 import { IncomingMessage, ServerResponse } from 'http';
-import { PersistenciaServicio } from '../servicios/persistencia.servicio';
-import { Cliente } from '../modelos/cliente.model';
-import { Producto } from '../modelos/producto.model';
+import { PersistenciaServicio } from '../services/persistenciaService';
+import { Cliente } from '../models/cliente';
+import { Producto } from '../models/producto';
 
 /**
  * Función auxiliar para capturar de forma asíncrona el cuerpo (body) de una petición HTTP
@@ -9,7 +9,7 @@ import { Producto } from '../modelos/producto.model';
 function obtenerCuerpoPeticion(req: IncomingMessage): Promise<string> {
     return new Promise((resolver, rechazar) => {
         let cuerpo = '';
-        req.on('data', (chunk) => {
+        req.on('data', (chunk) =
             cuerpo += chunk.toString();
         });
         req.on('end', () => {
@@ -41,7 +41,9 @@ export async function routes(req: IncomingMessage, res: ServerResponse): Promise
     }
 
     try {
-        //  CLIENTES (/api/clientes)
+        // ====================================================================
+        // RUTA: CLIENTES (/api/clientes)
+        // ====================================================================
         if (url === '/api/clientes') {
             
             // GET: Obtener todos los clientes
@@ -83,7 +85,9 @@ export async function routes(req: IncomingMessage, res: ServerResponse): Promise
             }
         }
 
-        // PRODUCTOS (/api/productos)
+        // ====================================================================
+        // RUTA: PRODUCTOS (/api/productos)
+        // ====================================================================
         if (url === '/api/productos') {
 
             // GET: Obtener todos los productos
