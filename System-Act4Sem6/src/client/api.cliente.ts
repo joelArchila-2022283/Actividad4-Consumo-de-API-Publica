@@ -19,7 +19,6 @@ export class ApiCliente {
             const tiempoPeticionFin = performance.now();
             console.log(`[Cronómetro]: Red y Handshake completados en ${((tiempoPeticionFin - tiempoPeticionInicio) / 1000).toFixed(4)} segundos.`);
 
-            // Validación de códigos de estado HTTP
             if (!respuesta.ok) {
                 throw new Error(`La API remota rechazó la petición. Código HTTP: ${respuesta.status}`);
             }
@@ -30,7 +29,6 @@ export class ApiCliente {
                 throw new TypeError('El cuerpo devuelto por el servidor no corresponde a un arreglo JSON.');
             }
 
-            // Procesamiento de datos y mapeo al modelo de Cliente local
             const clientesProcesados: Cliente[] = datosSucios.map((usuario: any, index: number) => {
                 if (!usuario.name || !usuario.email) {
                     throw new SyntaxError(`Estructura JSON rota en el índice de datos ${index}.`);
@@ -59,7 +57,6 @@ export class ApiCliente {
             console.error(`\n================ ERROR ASÍNCRONO DETECTADO ================`);
             console.error(`Tiempo transcurrido hasta el fallo: ${((tiempoFalla - tiempoInicioAbsoluto) / 1000).toFixed(4)}s`);
 
-            // Clasificación diagnóstica del error
             if (error.name === 'AbortError') {
                 console.error(`[Manejador]: Conexión fallida debido a Timeout (Límite de espera excedido).`);
             } else if (error instanceof TypeError && error.message.includes('fetch failed')) {
