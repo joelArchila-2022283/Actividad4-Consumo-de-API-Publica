@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "nombreCompleto": "Joel Francisco Archila",
+    "correo": "joel.archila@kinal.edu.gt",
+    "activo": true
+  },
+  {
+    "id": 2,
+    "nombreCompleto": "Carlos Mendoza",
+    "correo": "carlos.mendoza@kinal.edu.gt",
+    "activo": true
+  },
+  {
+    "id": 3,
+    "nombreCompleto": "María Renée Juárez",
+    "correo": "maria.juarez@correo.com",
+    "activo": true
+  },
+  {
+    "id": 4,
+    "nombreCompleto": "Luis Fernando Alvarado",
+    "correo": "luis.alvarado@kinal.edu.gt",
+    "activo": false
+  },
+  {
+    "id": 5,
+    "nombreCompleto": "Glenda Estefanía Rodas",
+    "correo": "glenda.rodas@outlook.com",
+    "activo": true
+  },
+  {
+    "id": 6,
+    "nombreCompleto": "Pedro Alejandro Cifuentes",
+    "correo": "pedro.cifuentes@kinal.edu.gt",
+    "activo": true
+  },
+  {
+    "id": 7,
+    "nombreCompleto": "Daniela Sofía Morales",
+    "correo": "daniela.morales@gmail.com",
+    "activo": true
+  },
+  {
+    "id": 8,
+    "nombreCompleto": "Javier Enrique Girón",
+    "correo": "javier.giron@kinal.edu.gt",
+    "activo": false
+  },
+  {
+    "id": 9,
+    "nombreCompleto": "Andrea Valentina Orozco",
+    "correo": "andrea.orozco@yahoo.com",
+    "activo": true
+  },
+  {
+    "id": 10,
+    "nombreCompleto": "Roberto Carlos Gómez",
+    "correo": "roberto.gomez@kinal.edu.gt",
+    "activo": false
+  },
+  {
+    "id": 12,
+    "nombreCompleto": "Ervin Howell",
+    "correo": "Shanna@melissa.tv",
+    "activo": true
+  },
+  {
+    "id": 13,
+    "nombreCompleto": "Clementine Bauch",
+    "correo": "Nathan@yesenia.net",
+    "activo": true
+  },
+  {
+    "id": 14,
+    "nombreCompleto": "Patricia Lebsack",
+    "correo": "Julianne.OConner@kory.org",
+    "activo": true
+  },
+  {
+    "id": 15,
+    "nombreCompleto": "Chelsey Dietrich",
+    "correo": "Lucio_Hettinger@annie.ca",
+    "activo": true
+  },
+  {
+    "id": 16,
+    "nombreCompleto": "Mrs. Dennis Schulist",
+    "correo": "Karley_Dach@jasper.info",
+    "activo": true
+  },
+  {
+    "id": 17,
+    "nombreCompleto": "Kurtis Weissnat",
+    "correo": "Telly.Hoeger@billy.biz",
+    "activo": true
+  },
+  {
+    "id": 18,
+    "nombreCompleto": "Nicholas Runolfsdottir V",
+    "correo": "Sherwood@rosamond.me",
+    "activo": true
+  },
+  {
+    "id": 19,
+    "nombreCompleto": "Glenna Reichert",
+    "correo": "Chaim_McDermott@dana.io",
+    "activo": true
+  },
+  {
+    "id": 20,
+    "nombreCompleto": "Clementina DuBuque",
+    "correo": "Rey.Padberg@karina.biz",
+    "activo": true
+  },
+  {
+    "id": 21,
+    "nombreCompleto": "Juan Francisco Archila López",
+    "correo": "juan.archila@kinal.edu.gt",
+    "activo": true
+  }
+]

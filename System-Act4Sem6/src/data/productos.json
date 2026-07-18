@@ -7,14 +7,62 @@
   },
   {
     "id": 2,
-    "nombre": "Lapicero Gel Negro",
+    "nombre": "Lapicero Gel Negro Pro",
     "precio": 4.25,
     "stock": 120
   },
   {
     "id": 3,
-    "nombre": "Awita",
-    "precio": 67,
-    "stock": 67
+    "nombre": "Estuche Técnico Kinal",
+    "precio": 35.5,
+    "stock": 25
+  },
+  {
+    "id": 4,
+    "nombre": "Calculadora Científica",
+    "precio": 145,
+    "stock": 15
+  },
+  {
+    "id": 5,
+    "nombre": "Borrador de Miga de Pan",
+    "precio": 2.5,
+    "stock": 200
+  },
+  {
+    "id": 6,
+    "nombre": "Regla T de Madera 60cm",
+    "precio": 48,
+    "stock": 30
+  },
+  {
+    "id": 7,
+    "nombre": "Sacapuntas de Metal Doble",
+    "precio": 3.75,
+    "stock": 150
+  },
+  {
+    "id": 8,
+    "nombre": "Juego de Escuadras Técnicas",
+    "precio": 22.5,
+    "stock": 60
+  },
+  {
+    "id": 9,
+    "nombre": "Portaminas 0.5mm Pro",
+    "precio": 12.5,
+    "stock": 85
+  },
+  {
+    "id": 10,
+    "nombre": "Minas 0.5mm HB (Tubo)",
+    "precio": 5,
+    "stock": 110
+  },
+  {
+    "id": 11,
+    "nombre": "Lapiceros Paper-Mate",
+    "precio": 1,
+    "stock": 50
   }
 ]
