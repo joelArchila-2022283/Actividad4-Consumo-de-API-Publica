@@ -1,12 +1,12 @@
-import { createServer } from "http";
-import { routes } from "./router"; 
+import { createServer, IncomingMessage, ServerResponse } from "http";
+import { routes } from "./router";
 
 export class ServidorApi {
     private servidor;
     private puerto: number = 3000;
 
     constructor() {
-        this.servidor = createServer(async (req, res) => {
+        this.servidor = createServer(async (req: IncomingMessage, res: ServerResponse) => {
             await routes(req, res);
         });
     }
